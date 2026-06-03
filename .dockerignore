@@ -1,0 +1,15 @@
+# Exclude large volumes from the build context
+models/
+results/
+data/
+
+# Exclude git and environment files
+.git/
+.gitignore
+.dockerignore
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.cache/

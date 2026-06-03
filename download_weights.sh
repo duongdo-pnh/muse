@@ -6,12 +6,14 @@ CheckpointsDir="models"
 # Create necessary directories
 mkdir -p models/musetalk models/musetalkV15 models/syncnet models/dwpose models/face-parse-bisent models/sd-vae models/whisper
 
-# Install required packages
-pip install -U "huggingface_hub[cli]"
-pip install gdown
+# Install required packages (skip if running inside a Docker container)
+if [ ! -f /.dockerenv ]; then
+    pip install -U "huggingface_hub[cli]"
+    pip install gdown
+fi
 
-# Set HuggingFace mirror endpoint
-export HF_ENDPOINT=https://hf-mirror.com
+# Set HuggingFace mirror endpoint (commented out to use official HF directly)
+# export HF_ENDPOINT=https://hf-mirror.com
 
 # Download MuseTalk V1.0 weights
 huggingface-cli download TMElyralab/MuseTalk \
@@ -44,7 +46,7 @@ huggingface-cli download ByteDance/LatentSync \
   --include "latentsync_syncnet.pt"
 
 # Download Face Parse Bisent weights
-gdown --id 154JgKpzCPW82qINcVieuPH3fZ2e0P812 -O $CheckpointsDir/face-parse-bisent/79999_iter.pth
+gdown 154JgKpzCPW82qINcVieuPH3fZ2e0P812 -O $CheckpointsDir/face-parse-bisent/79999_iter.pth
 curl -L https://download.pytorch.org/models/resnet18-5c106cde.pth \
   -o $CheckpointsDir/face-parse-bisent/resnet18-5c106cde.pth
 
